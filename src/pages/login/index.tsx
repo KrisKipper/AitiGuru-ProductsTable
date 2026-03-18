@@ -1,4 +1,4 @@
-import {Divider, message, Typography} from 'antd'
+import {Divider, Flex, message, Typography} from 'antd'
 import {useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {useLoginMutation} from '../../shared/api/authApi'
@@ -55,29 +55,35 @@ const LoginPage = () => {
         <div
             className="relative w-[527px] rounded-[40px] border-[6px] border-white bg-white px-[58px] py-[48px] shadow-[0px_24px_32px_0px_rgba(0,0,0,0.04)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[34px] before:bg-[linear-gradient(180deg,rgba(35,35,35,0.03)_0%,rgba(35,35,35,0)_50%)] before:content-['']"
         >
-            <div className="mb-6 text-center">
-                <LogoBadge src={logo} alt="AitiGuru" />
-                <Typography.Title level={2} className="!mb-1.5">
-                    Добро пожаловать!
-                </Typography.Title>
-                <Typography.Text className="!text-gray-400">Пожалуйста, авторизуйтесь</Typography.Text>
-            </div>
+            <Flex vertical gap={32}>
+                <LogoBadge src={logo} alt="AitiGuru"/>
 
-            <LoginForm apiError={apiError} isLoading={isLoading} onSubmit={handleFinish}/>
+                <div className="text-center">
+                    <Typography.Title level={1} className="!mb-[12px] !text-[40px]">
+                        Добро пожаловать!
+                    </Typography.Title>
+                    <Typography.Text className="!text-[#E0E0E0] !text-[18px]">
+                        Пожалуйста, авторизуйтесь
+                    </Typography.Text>
+                </div>
 
-            <Divider plain className="!my-3 !text-gray-400">
-                или
-            </Divider>
+                <div>
+                    <LoginForm apiError={apiError} isLoading={isLoading} onSubmit={handleFinish}/>
+                    <Divider plain className="!my-3 !text-gray-400">
+                        или
+                    </Divider>
+                </div>
 
-            <div className="text-center text-gray-500">
-                Нет аккаунта?{' '}
-                <Typography.Link
-                    onClick={handleRegister}
-                    className="!font-semibold"
-                >
-                    Создать
-                </Typography.Link>
-            </div>
+                <div className="text-center text-gray-500">
+                    Нет аккаунта?{' '}
+                    <Typography.Link
+                        onClick={handleRegister}
+                        className="!font-semibold"
+                    >
+                        Создать
+                    </Typography.Link>
+                </div>
+            </Flex>
 
         </div>
     )
