@@ -1,4 +1,4 @@
-import {Button, Input, message, Modal, Space, Typography} from 'antd'
+import {Button, Flex, Input, message, Modal, Space, Typography} from 'antd'
 import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
 import {type Product, useGetProductsQuery} from '../../shared/api/productsApi'
@@ -85,37 +85,44 @@ const ProductsPage = () => {
 
     return (
         <div className="max-w-full w-full mx-auto">
-            <Header search={search} onSearch={handleSearch}/>
+            <Flex vertical gap={30}>
+                <Header search={search} onSearch={handleSearch}/>
 
-            <div className="mt-s4 flex items-center justify-between">
-                <Typography.Text className="font-semibold">Все позиции</Typography.Text>
-                <Space>
-                    <Button onClick={handleLogout}>Выйти</Button>
-                    <Button type="primary" onClick={handleOpenModal}>
-                        Добавить
-                    </Button>
-                </Space>
-            </div>
+                <div className={"bg-white p-[30px] flex flex-col gap-[40px]"}>
+                    <Flex justify="space-between" align={"center"}>
+                        <Typography.Text
+                            className="!font-cairo !font-bold !text-[20px] !leading-[20px] !tracking-[0] !text-[#333333]">
+                            Все позиции
+                        </Typography.Text>
+                        <Space>
+                            <Button onClick={handleLogout}>Выйти</Button>
+                            <Button type="primary" onClick={handleOpenModal}>
+                                Добавить
+                            </Button>
+                        </Space>
+                    </Flex>
 
-            <ProductsTable
-                products={combinedProducts}
-                total={total}
-                page={page}
-                pageSize={pageSize}
-                search={search}
-                sortBy={sortBy}
-                order={order}
-                isFetching={isFetching}
-                selectedRowKeys={selectedRowKeys}
-                onSelectedRowKeysChange={setSelectedRowKeys}
-                onSortChange={(newSortBy, newOrder) =>
-                    dispatch(setSort({sortBy: newSortBy, order: newOrder}))
-                }
-                onPageChange={(p, ps) => {
-                    dispatch(setPage(p))
-                    dispatch(setPageSize(ps))
-                }}
-            />
+                    <ProductsTable
+                        products={combinedProducts}
+                        total={total}
+                        page={page}
+                        pageSize={pageSize}
+                        search={search}
+                        sortBy={sortBy}
+                        order={order}
+                        isFetching={isFetching}
+                        selectedRowKeys={selectedRowKeys}
+                        onSelectedRowKeysChange={setSelectedRowKeys}
+                        onSortChange={(newSortBy, newOrder) =>
+                            dispatch(setSort({sortBy: newSortBy, order: newOrder}))
+                        }
+                        onPageChange={(p, ps) => {
+                            dispatch(setPage(p))
+                            dispatch(setPageSize(ps))
+                        }}
+                    />
+                </div>
+            </Flex>
             <Modal
                 title="Добавить товар"
                 open={isModalOpen}
