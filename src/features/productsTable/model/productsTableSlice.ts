@@ -13,7 +13,7 @@ export type ProductsTableState = {
 
 const initialState: ProductsTableState = {
   page: 1,
-  pageSize: 20,
+  pageSize: 10,
   search: '',
   sortBy: null,
   order: 'asc',

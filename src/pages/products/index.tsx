@@ -4,7 +4,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
 import {type Product, useGetProductsQuery} from '../../shared/api/productsApi'
 import type {RootState} from '../../app/store/store'
-import {setPage, setPageSize, setSearch, setSort,} from '../../features/productsTable/model/productsTableSlice'
+import {setPage, setPageSize, setSearch, setSort, type ProductsTableState, type SortOrder,} from '../../features/productsTable/model/productsTableSlice'
 import {logout} from '../../entities/auth/model/authSlice'
 import {ProductsTable} from '../../features/productsTable/ui/ProductsTable'
 import {Header} from '../../widgets/productsHeader/ui/ProductsHeader'
@@ -80,9 +80,10 @@ const ProductsPage = () => {
 
     const closeModal = () => setIsModalOpen(false);
 
-    const handleSortChange = (newSortBy, newOrder) => dispatch(setSort({sortBy: newSortBy, order: newOrder}))
+    const handleSortChange = (newSortBy: ProductsTableState['sortBy'], newOrder: SortOrder) =>
+        dispatch(setSort({sortBy: newSortBy, order: newOrder}))
 
-    const handleChangePage = (p, ps) => {
+    const handleChangePage = (p: number, ps: number) => {
         dispatch(setPage(p))
         dispatch(setPageSize(ps))
     }
