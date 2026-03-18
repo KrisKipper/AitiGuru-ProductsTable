@@ -14,7 +14,7 @@ export interface LoginFormProps {
     onSubmit: (values: LoginFormValues) => void | Promise<void>
 }
 
-export function LoginForm({apiError, isLoading, onSubmit}: LoginFormProps) {
+export const LoginForm = ({apiError, isLoading, onSubmit}: LoginFormProps) => {
     const [form] = Form.useForm<LoginFormValues>()
 
     const errorExtra: ReactNode =

@@ -1,3 +1,6 @@
-export default function App() {
-  return null
+const App = () => {
+    return null
 }
+ 
+export default App
+

@@ -1,6 +1,6 @@
 import {lazy} from 'react'
-import {createBrowserRouter, Navigate, RouterProvider} from 'react-router-dom'
 import type {RouteObject} from 'react-router-dom'
+import {createBrowserRouter, Navigate, RouterProvider} from 'react-router-dom'
 import {AppLayout} from '../layouts/AppLayout'
 import {AuthLayout} from '../layouts/AuthLayout'
 import {ProtectedRoute} from './guards/ProtectedRoute'
@@ -49,7 +49,7 @@ const routes: RouteObject[] = [
 
 const router = createBrowserRouter(routes)
 
-export function AppRouter() {
+export const AppRouter = () => {
     return <RouterProvider router={router}/>
 }
 

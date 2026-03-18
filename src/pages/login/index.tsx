@@ -7,9 +7,9 @@ import {setCredentials} from '../../entities/auth/model/authSlice'
 import type {AppDispatch} from '../../app/store/store'
 import logo from '../../assets/logo-background.svg'
 import {LoginForm, type LoginFormValues} from '../../features/auth/loginForm/ui/LoginForm'
-import { cn } from '../../shared/lib/cn'
+import {cn} from '../../shared/lib/cn'
 
-export default function LoginPage() {
+const LoginPage = () => {
     const [login, {isLoading}] = useLoginMutation()
     const dispatch = useDispatch<AppDispatch>()
     const navigate = useNavigate()
@@ -84,4 +84,6 @@ export default function LoginPage() {
         </div>
     )
 }
+
+export default LoginPage
 

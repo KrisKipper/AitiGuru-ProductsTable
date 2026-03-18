@@ -1,12 +1,12 @@
 import type {PropsWithChildren} from 'react'
 import {Outlet} from 'react-router-dom'
-import { cn } from '../../shared/lib/cn'
+import {cn} from '../../shared/lib/cn'
 
 type AppLayoutProps = PropsWithChildren<{
     centered?: boolean
 }>
 
-export function AppLayout({centered}: AppLayoutProps) {
+export const AppLayout = ({centered}: AppLayoutProps) => {
     return (
         <div
             className={cn(
