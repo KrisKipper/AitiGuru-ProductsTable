@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-export interface Product {
+export type Product = {
   id: number
   title: string
   description: string
@@ -11,7 +11,7 @@ export interface Product {
   sku: string
 }
 
-export interface ProductsResponse {
+export type ProductsResponse = {
   products: Product[]
   total: number
   skip: number

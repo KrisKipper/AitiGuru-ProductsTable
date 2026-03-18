@@ -3,7 +3,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 
 export type SortOrder = 'asc' | 'desc'
 
-export interface ProductsTableState {
+export type ProductsTableState = {
   page: number
   pageSize: number
   search: string

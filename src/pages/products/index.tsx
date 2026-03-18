@@ -14,7 +14,7 @@ import {
 } from '../../features/productsTable/model/productsTableSlice'
 import {logout} from '../../entities/auth/model/authSlice'
 
-interface AddProductForm {
+type AddProductForm = {
     title: string
     price: number
     brand: string

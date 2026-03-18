@@ -1,12 +1,12 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-interface LoginRequest {
+type LoginRequest = {
   username: string
   password: string
   expiresInMins?: number
 }
 
-export interface LoginResponse {
+export type LoginResponse = {
   id: number
   username: string
   email: string

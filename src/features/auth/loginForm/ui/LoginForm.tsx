@@ -2,13 +2,13 @@ import {Button, Checkbox, Form, Input, Typography} from 'antd'
 import {LockOutlined, UserOutlined} from '@ant-design/icons'
 import {type ReactNode} from 'react'
 
-export interface LoginFormValues {
+export type LoginFormValues = {
     username: string
     password: string
     remember: boolean
 }
 
-export interface LoginFormProps {
+export type LoginFormProps = {
     apiError: string | null
     isLoading: boolean
     onSubmit: (values: LoginFormValues) => void | Promise<void>

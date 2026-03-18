@@ -3,7 +3,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 
 export type AuthStorageType = 'local' | 'session'
 
-export interface AuthState {
+export type AuthState = {
   accessToken: string | null
   refreshToken: string | null
   username: string | null
@@ -17,7 +17,7 @@ const initialState: AuthState = {
   rememberMe: false,
 }
 
-interface SetCredentialsPayload {
+type SetCredentialsPayload = {
   accessToken: string
   refreshToken: string
   username: string
