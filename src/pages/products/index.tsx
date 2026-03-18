@@ -1,16 +1,16 @@
-import {Button, Input, message, Modal, Progress, Space, Table, Tag, Typography} from 'antd'
+import {Button, Input, message, Modal, Progress, Space, Table, Typography} from 'antd'
 import type {ColumnsType, TablePaginationConfig, TableProps} from 'antd/es/table'
-import {PlusOutlined} from '@ant-design/icons'
+import {EllipsisOutlined, PlusOutlined} from '@ant-design/icons'
 import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
 import {type Product, useGetProductsQuery} from '../../shared/api/productsApi'
 import type {RootState} from '../../app/store/store'
 import {
-  setPage,
-  setPageSize,
-  setSearch,
-  setSort,
-  type SortOrder,
+    setPage,
+    setPageSize,
+    setSearch,
+    setSort,
+    type SortOrder,
 } from '../../features/productsTable/model/productsTableSlice'
 import {logout} from '../../entities/auth/model/authSlice'
 
@@ -114,8 +114,15 @@ const ProductsPage = () => {
             key: 'actions',
             render: () => (
                 <Space>
-                    <Button type="primary" shape="circle" icon={<PlusOutlined/>}/>
-                    <Tag>🙂</Tag>
+                    <Button
+                        type="primary"
+                        icon={<PlusOutlined/>}
+                        className="!rounded-full !h-[26px] !w-[52px] !flex !items-center !justify-center"
+                    />
+                    <Button
+                        icon={<EllipsisOutlined/>}
+                        className="!rounded-full !h-[26px] !w-[26px] !flex !items-center !justify-center !border-0 !bg-gray-100"
+                    />
                 </Space>
             ),
         },
