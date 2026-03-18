@@ -9,6 +9,7 @@ export type Product = {
   rating: number
   brand: string
   sku: string
+  thumbnail?: string | null
 }
 
 export type ProductsResponse = {

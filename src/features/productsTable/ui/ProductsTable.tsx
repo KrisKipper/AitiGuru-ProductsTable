@@ -4,6 +4,7 @@ import {EllipsisOutlined, PlusOutlined} from '@ant-design/icons'
 import {useMemo} from 'react'
 import type {Product} from '../../../shared/api/productsApi'
 import type {ProductsTableState, SortOrder} from '../model/productsTableSlice'
+import {translateCategory} from '../../../shared/lib/categoryToRu'
 
 type ProductsTableProps = {
     products: Product[]
@@ -41,6 +42,37 @@ export const ProductsTable = ({
                 key: 'title',
                 sorter: true,
                 sortOrder: sortBy === 'title' ? (order === 'asc' ? 'ascend' : 'descend') : undefined,
+                render: (_: unknown, record: Product) => {
+                    const ruCategory = translateCategory(record.category)
+
+                    return (
+                        <div className="flex items-center gap-s2">
+                            <div className="w-[48px] h-[48px] rounded-[8px] bg-[#C4C4C4] border border-[#ECECEB]"/>
+                                {record.thumbnail ? (
+                                    <img
+                                        src={record.thumbnail}
+                                        alt={""}
+                                        className="w-[36px] h-[36px] object-cover rounded-[8px] bg-[#D9D9D9]"
+                                    />
+                                ) : (
+                                    <div
+                                        className="w-[36px] h-[36px] rounded-[8px] bg-[#D9D9D9] border border-[#D9D9D9]"/>
+                                )}
+                            </div>
+
+                            <div className="min-w-0">
+                                <Typography.Text
+                                    className="block font-cairo font-bold text-[#202020] text-[14px] leading-[16px] truncate">
+                                    {record.title}
+                                </Typography.Text>
+                                <Typography.Text
+                                    className="block font-cairo text-[#B5B5B5] text-[12px] leading-[14px] truncate">
+                                    {ruCategory}
+                                </Typography.Text>
+                            </div>
+                        </div>
+                    )
+                },
             },
             {
                 title: 'Вендор',
