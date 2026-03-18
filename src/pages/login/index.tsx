@@ -5,9 +5,9 @@ import {useLoginMutation} from '../../shared/api/authApi'
 import {useDispatch} from 'react-redux'
 import {setCredentials} from '../../entities/auth/model/authSlice'
 import type {AppDispatch} from '../../app/store/store'
-import logo from '../../assets/logo-background.svg'
+import logo from '../../assets/logo.svg'
 import {LoginForm, type LoginFormValues} from '../../features/auth/loginForm/ui/LoginForm'
-import {cn} from '../../shared/lib/cn'
+import {LogoBadge} from '../../shared/ui/LogoBadge'
 
 const LoginPage = () => {
     const [login, {isLoading}] = useLoginMutation()
@@ -52,13 +52,11 @@ const LoginPage = () => {
     const handleRegister = () => message.info('Регистрация не требуется для тестового');
 
     return (
-        <div className={cn('w-[420px] rounded-[40px] bg-white px-9 py-7', 'shadow-[0_18px_45px_rgba(15,23,42,0.12)]')}>
+        <div
+            className="relative w-[527px] rounded-[40px] border-[6px] border-white bg-white px-[58px] py-[48px] shadow-[0px_24px_32px_0px_rgba(0,0,0,0.04)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[34px] before:bg-[linear-gradient(180deg,rgba(35,35,35,0.03)_0%,rgba(35,35,35,0)_50%)] before:content-['']"
+        >
             <div className="mb-6 text-center">
-                <img
-                    src={logo}
-                    alt="AitiGuru"
-                    className="w-[52px] object-contain mx-auto"
-                />
+                <LogoBadge src={logo} alt="AitiGuru" />
                 <Typography.Title level={2} className="!mb-1.5">
                     Добро пожаловать!
                 </Typography.Title>
