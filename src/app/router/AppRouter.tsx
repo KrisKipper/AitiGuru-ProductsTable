@@ -3,6 +3,7 @@ import { Navigate, Outlet, RouterProvider, createBrowserRouter } from 'react-rou
 import { Spin } from 'antd'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../providers/StoreProvider'
+import { AppLayout } from '../layouts/AppLayout'
 
 const LoginPage = lazy(() => import('../../pages/login'))
 const ProductsPage = lazy(() => import('../../pages/products'))
@@ -53,15 +54,25 @@ const router = createBrowserRouter([
         element: <Navigate to="/products" replace />,
       },
       {
-        path: '/login',
-        element: <LoginPage />,
+        element: <AppLayout centered />,
+        children: [
+          {
+            path: '/login',
+            element: <LoginPage />,
+          },
+        ],
       },
       {
         element: <ProtectedRoute />,
         children: [
           {
-            path: '/products',
-            element: <ProductsPage />,
+            element: <AppLayout />,
+            children: [
+              {
+                path: '/products',
+                element: <ProductsPage />,
+              },
+            ],
           },
         ],
       },

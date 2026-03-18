@@ -51,58 +51,48 @@ export default function LoginPage() {
     const handleRegister = () => message.info('Регистрация не требуется для тестового');
 
     return (
-        <div
+        <Card
             style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#f5f7fb',
+                width: 420,
+                padding: '28px 36px',
+                boxShadow: '0 18px 45px rgba(15, 23, 42, 0.12)',
+                borderRadius: 40,
             }}
+            variant="borderless"
         >
-            <Card
-                style={{
-                    width: 420,
-                    padding: '28px 36px',
-                    boxShadow: '0 18px 45px rgba(15, 23, 42, 0.12)',
-                    borderRadius: 24,
-                }}
-                variant="borderless"
-            >
-                <div style={{textAlign: 'center', marginBottom: 24}}>
-                    <img
-                        src={logo}
-                        alt="AitiGuru"
-                        style={{
-                            width: 52,
-                            objectFit: 'contain',
-                            margin: '0 auto',
-                        }}
-                    />
-                    <Typography.Title level={2} style={{marginBottom: 6}}>
-                        Добро пожаловать!
-                    </Typography.Title>
-                    <Typography.Text style={{color: '#9ca3af'}}>Пожалуйста, авторизуйтесь</Typography.Text>
-                </div>
+            <div style={{textAlign: 'center', marginBottom: 24}}>
+                <img
+                    src={logo}
+                    alt="AitiGuru"
+                    style={{
+                        width: 52,
+                        objectFit: 'contain',
+                        margin: '0 auto',
+                    }}
+                />
+                <Typography.Title level={2} style={{marginBottom: 6}}>
+                    Добро пожаловать!
+                </Typography.Title>
+                <Typography.Text style={{color: '#9ca3af'}}>Пожалуйста, авторизуйтесь</Typography.Text>
+            </div>
 
-                <LoginForm apiError={apiError} isLoading={isLoading} onSubmit={handleFinish}/>
+            <LoginForm apiError={apiError} isLoading={isLoading} onSubmit={handleFinish}/>
 
-                <Divider plain style={{margin: '6px 0 14px', color: '#9ca3af'}}>
-                    или
-                </Divider>
+            <Divider plain style={{margin: '6px 0 14px', color: '#9ca3af'}}>
+                или
+            </Divider>
 
-                <div style={{textAlign: 'center', color: '#6b7280'}}>
-                    Нет аккаунта?{' '}
-                    <Typography.Link
-                        onClick={handleRegister}
-                        style={{fontWeight: 600}}
-                    >
-                        Создать
-                    </Typography.Link>
-                </div>
+            <div style={{textAlign: 'center', color: '#6b7280'}}>
+                Нет аккаунта?{' '}
+                <Typography.Link
+                    onClick={handleRegister}
+                    style={{fontWeight: 600}}
+                >
+                    Создать
+                </Typography.Link>
+            </div>
 
-            </Card>
-        </div>
+        </Card>
     )
 }
 

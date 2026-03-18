@@ -157,8 +157,7 @@ export default function ProductsPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f5f7fb', padding: 32 }}>
-      <div
+    <div
         style={{
           maxWidth: 1200,
           margin: '0 auto',
@@ -210,8 +209,6 @@ export default function ProductsPage() {
           }}
           onChange={handleTableChange}
         />
-      </div>
-
       <Modal
         title="Добавить товар"
         open={isModalOpen}
