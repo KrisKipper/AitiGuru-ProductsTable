@@ -1,28 +1,14 @@
 import {lazy} from 'react'
-import {createBrowserRouter, Navigate, Outlet, RouterProvider} from 'react-router-dom'
-import {useSelector} from 'react-redux'
-import type {RootState} from '../store/store'
+import {createBrowserRouter, Navigate, RouterProvider} from 'react-router-dom'
+import type {RouteObject} from 'react-router-dom'
 import {AppLayout} from '../layouts/AppLayout'
 import {AuthLayout} from '../layouts/AuthLayout'
+import {ProtectedRoute} from './guards/ProtectedRoute'
 
 const LoginPage = lazy(() => import('../../pages/login'))
 const ProductsPage = lazy(() => import('../../pages/products'))
 
-function useIsAuthenticated() {
-    return useSelector((state: RootState) => Boolean(state.auth.accessToken))
-}
-
-function ProtectedRoute() {
-    const isAuth = useIsAuthenticated()
-
-    if (!isAuth) {
-        return <Navigate to="/login" replace/>
-    }
-
-    return <Outlet/>
-}
-
-const router = createBrowserRouter([
+const routes: RouteObject[] = [
     {
         element: <AuthLayout/>,
         children: [
@@ -59,7 +45,9 @@ const router = createBrowserRouter([
             },
         ],
     },
-])
+]
+
+const router = createBrowserRouter(routes)
 
 export function AppRouter() {
     return <RouterProvider router={router}/>
