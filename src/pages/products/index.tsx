@@ -4,7 +4,7 @@ import { PlusOutlined } from '@ant-design/icons'
 import { useDispatch, useSelector } from 'react-redux'
 import { useMemo, useState } from 'react'
 import { useGetProductsQuery, type Product } from '../../shared/api/productsApi'
-import type { RootState } from '../../app/providers/StoreProvider'
+import type { RootState } from '../../app/store/store'
 import {
   setPage,
   setPageSize,
@@ -157,18 +157,9 @@ export default function ProductsPage() {
   }
 
   return (
-    <div
-        style={{
-          maxWidth: 1200,
-          margin: '0 auto',
-          background: '#fff',
-          borderRadius: 16,
-          padding: 24,
-          boxShadow: '0 18px 45px rgba(15, 23, 42, 0.06)',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-          <Typography.Title level={3} style={{ margin: 0 }}>
+    <div className="max-w-[1200px] mx-auto bg-white rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
+        <div className="flex justify-between mb-4">
+          <Typography.Title level={3} className="!m-0">
             Товары
           </Typography.Title>
           <Space>
@@ -179,18 +170,18 @@ export default function ProductsPage() {
           </Space>
         </div>
 
-        <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between' }}>
+        <div className="mb-4 flex justify-between">
           <Search
             placeholder="Найти"
             allowClear
             onSearch={handleSearch}
             defaultValue={search}
-            style={{ maxWidth: 360 }}
+            className="max-w-[360px]"
           />
         </div>
 
         {isFetching ? (
-          <div style={{ marginBottom: 8 }}>
+          <div className="mb-2">
             <Progress percent={70} status="active" showInfo={false} />
           </div>
         ) : null}
@@ -217,7 +208,7 @@ export default function ProductsPage() {
         okText="Сохранить"
         cancelText="Отмена"
       >
-        <Space direction="vertical" style={{ width: '100%' }}>
+        <Space direction="vertical" className="w-full">
           <Input
             placeholder="Наименование"
             value={formState.title}

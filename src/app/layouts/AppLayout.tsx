@@ -1,5 +1,6 @@
 import type {PropsWithChildren} from 'react'
 import {Outlet} from 'react-router-dom'
+import { cn } from '../../shared/lib/cn'
 
 type AppLayoutProps = PropsWithChildren<{
     centered?: boolean
@@ -8,14 +9,10 @@ type AppLayoutProps = PropsWithChildren<{
 export function AppLayout({centered}: AppLayoutProps) {
     return (
         <div
-            style={{
-                minHeight: '100vh',
-                width: '100vw',
-                background: '#ffffff',
-                display: centered ? 'flex' : 'block',
-                alignItems: centered ? 'center' : undefined,
-                justifyContent: centered ? 'center' : undefined,
-            }}
+            className={cn(
+                'min-h-screen w-screen bg-white',
+                centered ? 'flex items-center justify-center' : 'px-8 py-8',
+            )}
         >
             <Outlet/>
         </div>

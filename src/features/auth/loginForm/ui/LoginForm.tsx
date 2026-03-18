@@ -57,15 +57,10 @@ export function LoginForm({apiError, isLoading, onSubmit}: LoginFormProps) {
             </Form.Item>
 
             <div
-                style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: 16,
-                }}
+                className="flex justify-between items-center mb-4"
             >
                 <Form.Item name="remember" valuePropName="checked" noStyle>
-                    <Checkbox style={{color: '#9ca3af'}}>Запомнить данные</Checkbox>
+                    <Checkbox className="!text-gray-400">Запомнить данные</Checkbox>
                 </Form.Item>
             </div>
 
@@ -76,7 +71,7 @@ export function LoginForm({apiError, isLoading, onSubmit}: LoginFormProps) {
                     size="large"
                     block
                     loading={isLoading}
-                    style={{borderRadius: 12, height: 48, fontWeight: 600}}
+                    className="!rounded-xl !h-12 !font-semibold"
                 >
                     Войти
                 </Button>

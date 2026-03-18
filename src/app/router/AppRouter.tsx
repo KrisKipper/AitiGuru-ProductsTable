@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Outlet, RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { Spin } from 'antd'
 import { useSelector } from 'react-redux'
-import type { RootState } from '../providers/StoreProvider'
+import type { RootState } from '../store/store'
 import { AppLayout } from '../layouts/AppLayout'
 
 const LoginPage = lazy(() => import('../../pages/login'))
@@ -10,14 +10,7 @@ const ProductsPage = lazy(() => import('../../pages/products'))
 
 function FullscreenLoader() {
   return (
-    <div
-      style={{
-        height: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
+    <div className="h-screen flex items-center justify-center">
       <Spin size="large" />
     </div>
   )
