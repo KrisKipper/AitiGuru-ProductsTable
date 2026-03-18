@@ -78,7 +78,14 @@ const ProductsPage = () => {
 
     const total = data?.total ?? combinedProducts.length
 
-    const closeModal = () => setIsModalOpen(false)
+    const closeModal = () => setIsModalOpen(false);
+
+    const handleSortChange = (newSortBy, newOrder) => dispatch(setSort({sortBy: newSortBy, order: newOrder}))
+
+    const handleChangePage = (p, ps) => {
+        dispatch(setPage(p))
+        dispatch(setPageSize(ps))
+    }
 
     return (
         <div className="max-w-full w-full mx-auto">
@@ -123,17 +130,12 @@ const ProductsPage = () => {
                         isFetching={isFetching}
                         selectedRowKeys={selectedRowKeys}
                         onSelectedRowKeysChange={setSelectedRowKeys}
-                        onSortChange={(newSortBy, newOrder) =>
-                            dispatch(setSort({sortBy: newSortBy, order: newOrder}))
-                        }
-                        onPageChange={(p, ps) => {
-                            dispatch(setPage(p))
-                            dispatch(setPageSize(ps))
-                        }}
+                        onSortChange={handleSortChange}
+                        onPageChange={handleChangePage}
                     />
                 </div>
             </Flex>
-            
+
             <AddProductModal
                 open={isModalOpen}
                 form={formState}
