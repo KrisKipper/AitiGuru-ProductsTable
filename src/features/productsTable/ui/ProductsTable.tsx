@@ -124,7 +124,7 @@ export const ProductsTable = ({
                         rowSelection={{
                             selectedRowKeys,
                             onChange: (keys) => onSelectedRowKeysChange(keys as number[]),
-                            columnWidth: 44,
+                            columnWidth: 56,
                         }}
                         rowClassName={(record) => (selectedRowKeys.includes(record.id) ? 'products-row-selected' : '')}
                     />
