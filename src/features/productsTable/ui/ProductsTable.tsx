@@ -47,7 +47,7 @@ export const ProductsTable = ({
 
                     return (
                         <div className="flex items-center gap-s2">
-                            <div className="w-[48px] h-[48px] rounded-[8px] bg-[#C4C4C4] border border-[#ECECEB]"/>
+                            <div className="w-[48px] h-[48px] rounded-[8px] bg-[#C4C4C4] border border-[#ECECEB]">
                                 {record.thumbnail ? (
                                     <img
                                         src={record.thumbnail}
