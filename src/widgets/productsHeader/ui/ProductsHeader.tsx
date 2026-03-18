@@ -1,6 +1,6 @@
-import {Input, Typography} from 'antd'
-import {SearchOutlined} from '@ant-design/icons'
-import {useEffect, useMemo, useState} from 'react'
+import {Typography} from 'antd'
+import {useEffect, useState} from 'react'
+import {SearchInput} from '../../../shared/ui/SearchInput'
 
 type ProductsHeaderProps = {
     search: string
@@ -14,14 +14,6 @@ export const Header = ({search, onSearch}: ProductsHeaderProps) => {
         setValue(search)
     }, [search])
 
-    const debouncedSearch = useMemo(() => {
-        let t: number | undefined
-        return (next: string) => {
-            window.clearTimeout(t)
-            t = window.setTimeout(() => onSearch(next), 300)
-        }
-    }, [onSearch])
-
     return (
         <div className="bg-white px-[30px] py-[26px] flex items-center gap-s3">
             <Typography.Title
@@ -32,28 +24,8 @@ export const Header = ({search, onSearch}: ProductsHeaderProps) => {
             </Typography.Title>
 
             <div className="flex-1 flex justify-center">
-                <Input
-                    value={value}
-                    onChange={(e) => {
-                        const next = e.target.value
-                        setValue(next)
-                        debouncedSearch(next.trim())
-                    }}
-                    onPressEnter={() => onSearch(value.trim())}
-                    allowClear
-                    placeholder="Найти"
-                    prefix={<SearchOutlined className="text-[#999999]"/>}
-                    className="max-w-[53vw] h-[48px] flex items-center justify-center !bg-[#F3F3F3] !border-0 !shadow-none !rounded-[8px] gap-[8px] py-[12px] px-[20px]"
-                    styles={{
-                        input: {
-                            background: 'transparent',
-                            height: 24,
-                        },
-                    }}
-                />
+                <SearchInput value={value} onValueChange={setValue} onSearch={onSearch}/>
             </div>
-
-
         </div>
     )
 }
