@@ -1,4 +1,4 @@
-import {Button, Flex, Input, message, Modal, Space, Tooltip, Typography} from 'antd'
+import {Button, Flex, message, Space, Tooltip, Typography} from 'antd'
 import {PlusOutlined, ReloadOutlined} from '@ant-design/icons'
 import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
@@ -8,13 +8,7 @@ import {setPage, setPageSize, setSearch, setSort,} from '../../features/products
 import {logout} from '../../entities/auth/model/authSlice'
 import {ProductsTable} from '../../features/productsTable/ui/ProductsTable'
 import {Header} from '../../widgets/productsHeader/ui/ProductsHeader'
-
-type AddProductForm = {
-    title: string
-    price: number
-    brand: string
-    sku: string
-}
+import {type AddProductForm, AddProductModal} from '../../features/productsTable/ui/AddProductModal'
 
 const ProductsPage = () => {
     const dispatch = useDispatch()
@@ -84,6 +78,8 @@ const ProductsPage = () => {
 
     const total = data?.total ?? combinedProducts.length
 
+    const closeModal = () => setIsModalOpen(false)
+
     return (
         <div className="max-w-full w-full mx-auto">
             <Flex vertical gap={30}>
@@ -137,40 +133,14 @@ const ProductsPage = () => {
                     />
                 </div>
             </Flex>
-            <Modal
-                title="Добавить товар"
+            
+            <AddProductModal
                 open={isModalOpen}
+                form={formState}
+                onChange={setFormState}
                 onOk={handleModalOk}
-                onCancel={() => setIsModalOpen(false)}
-                okText="Сохранить"
-                cancelText="Отмена"
-            >
-                <Space direction="vertical" className="w-full">
-                    <Input
-                        placeholder="Наименование"
-                        value={formState.title}
-                        onChange={(e) => setFormState((prev) => ({...prev, title: e.target.value}))}
-                    />
-                    <Input
-                        placeholder="Вендор"
-                        value={formState.brand}
-                        onChange={(e) => setFormState((prev) => ({...prev, brand: e.target.value}))}
-                    />
-                    <Input
-                        placeholder="Артикул"
-                        value={formState.sku}
-                        onChange={(e) => setFormState((prev) => ({...prev, sku: e.target.value}))}
-                    />
-                    <Input
-                        placeholder="Цена"
-                        type="number"
-                        value={formState.price}
-                        onChange={(e) =>
-                            setFormState((prev) => ({...prev, price: Number(e.target.value) || 0}))
-                        }
-                    />
-                </Space>
-            </Modal>
+                onCancel={closeModal}
+            />
         </div>
     )
 }
