@@ -38,6 +38,7 @@ export const LoginForm = ({apiError, isLoading, onSubmit}: LoginFormProps) => {
                 <Input
                     size="large"
                     placeholder="Логин"
+                    allowClear
                     prefix={<UserOutlined style={{color: '#9ca3af'}}/>}
                 />
             </Form.Item>
