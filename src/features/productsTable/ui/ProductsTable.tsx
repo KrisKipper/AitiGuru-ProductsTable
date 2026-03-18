@@ -1,10 +1,9 @@
-import {Button, Flex, Pagination, Progress, Space, Table, Typography} from 'antd'
-import type {ColumnsType, TableProps} from 'antd/es/table'
-import {EllipsisOutlined, PlusOutlined} from '@ant-design/icons'
+import {Flex, Pagination, Progress, Table, Typography} from 'antd'
+import type {TableProps} from 'antd/es/table'
 import {useMemo} from 'react'
 import type {Product} from '../../../shared/api/productsApi'
 import type {ProductsTableState, SortOrder} from '../model/productsTableSlice'
-import {translateCategory} from '../../../shared/lib/categoryToRu'
+import {getProductsColumns} from '../model/productsTableColumns'
 
 type ProductsTableProps = {
     products: Product[]
@@ -34,97 +33,8 @@ export const ProductsTable = ({
                                   onSortChange,
                                   onPageChange,
                               }: ProductsTableProps) => {
-    const columns: ColumnsType<Product> = useMemo(
-        () => [
-            {
-                title: 'Наименование',
-                dataIndex: 'title',
-                key: 'title',
-                sorter: true,
-                sortOrder: sortBy === 'title' ? (order === 'asc' ? 'ascend' : 'descend') : undefined,
-                render: (_: unknown, record: Product) => {
-                    const ruCategory = translateCategory(record.category)
-
-                    return (
-                        <div className="flex items-center gap-s2">
-                            <div className="w-[48px] h-[48px] rounded-[8px] bg-[#C4C4C4] border border-[#ECECEB]">
-                                {record.thumbnail ? (
-                                    <img
-                                        src={record.thumbnail}
-                                        alt={""}
-                                        className="w-[36px] h-[36px] object-cover rounded-[8px] bg-[#D9D9D9]"
-                                    />
-                                ) : (
-                                    <div
-                                        className="w-[36px] h-[36px] rounded-[8px] bg-[#D9D9D9] border border-[#D9D9D9]"/>
-                                )}
-                            </div>
-
-                            <div className="min-w-0">
-                                <Typography.Text
-                                    className="block font-cairo font-bold text-[#202020] text-[14px] leading-[16px] truncate">
-                                    {record.title}
-                                </Typography.Text>
-                                <Typography.Text
-                                    className="block font-cairo text-[#B5B5B5] text-[12px] leading-[14px] truncate">
-                                    {ruCategory}
-                                </Typography.Text>
-                            </div>
-                        </div>
-                    )
-                },
-            },
-            {
-                title: 'Вендор',
-                dataIndex: 'brand',
-                key: 'brand',
-            },
-            {
-                title: 'Артикул',
-                dataIndex: 'sku',
-                key: 'sku',
-            },
-            {
-                title: 'Оценка',
-                dataIndex: 'rating',
-                key: 'rating',
-                sorter: true,
-                sortOrder: sortBy === 'rating' ? (order === 'asc' ? 'ascend' : 'descend') : undefined,
-                render: (value: number) =>
-                    value < 3 ? (
-                        <Typography.Text type="danger">{value.toFixed(1)}/5</Typography.Text>
-                    ) : (
-                        <Typography.Text>{value.toFixed(1)}/5</Typography.Text>
-                    ),
-            },
-            {
-                title: 'Цена, ₽',
-                dataIndex: 'price',
-                key: 'price',
-                sorter: true,
-                sortOrder: sortBy === 'price' ? (order === 'asc' ? 'ascend' : 'descend') : undefined,
-                render: (value: number) => value.toLocaleString('ru-RU', {minimumFractionDigits: 2}),
-            },
-            {
-                title: '',
-                key: 'actions',
-                render: () => (
-                    <Space>
-                        <Button
-                            type="primary"
-                            icon={<PlusOutlined/>}
-                            className="!rounded-full !h-[26px] !w-[52px] !flex !items-center !justify-center"
-                        />
-                        <Button
-                            icon={<EllipsisOutlined/>}
-                            className="!rounded-full !h-[26px] !w-[26px] !flex !items-center !justify-center !border-0 !bg-gray-100"
-                        />
-                    </Space>
-                ),
-            },
-        ],
-        [order, sortBy],
-    )
+    
+    const columns = useMemo(() => getProductsColumns({sortBy, order}), [order, sortBy])
 
     const from = total === 0 ? 0 : (page - 1) * pageSize + 1
     const to = Math.min(page * pageSize, total)
