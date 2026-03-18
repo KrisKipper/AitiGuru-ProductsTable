@@ -1,75 +1,67 @@
-import { lazy, Suspense } from 'react'
-import { Navigate, Outlet, RouterProvider, createBrowserRouter } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-import type { RootState } from '../store/store'
-import { AppLayout } from '../layouts/AppLayout'
-import { FullscreenLoader } from '../../shared/ui/FullscreenLoader'
+import {lazy} from 'react'
+import {createBrowserRouter, Navigate, Outlet, RouterProvider} from 'react-router-dom'
+import {useSelector} from 'react-redux'
+import type {RootState} from '../store/store'
+import {AppLayout} from '../layouts/AppLayout'
+import {AuthLayout} from '../layouts/AuthLayout'
 
 const LoginPage = lazy(() => import('../../pages/login'))
 const ProductsPage = lazy(() => import('../../pages/products'))
 
-function AuthLayout() {
-  return (
-    <Suspense fallback={<FullscreenLoader />}>
-      <Outlet />
-    </Suspense>
-  )
-}
-
 function useIsAuthenticated() {
-  return useSelector((state: RootState) => Boolean(state.auth.accessToken))
+    return useSelector((state: RootState) => Boolean(state.auth.accessToken))
 }
 
 function ProtectedRoute() {
-  const isAuth = useIsAuthenticated()
+    const isAuth = useIsAuthenticated()
 
-  if (!isAuth) {
-    return <Navigate to="/login" replace />
-  }
+    if (!isAuth) {
+        return <Navigate to="/login" replace/>
+    }
 
-  return <Outlet />
+    return <Outlet/>
 }
 
 const router = createBrowserRouter([
-  {
-    element: <AuthLayout />,
-    children: [
-      {
-        path: '/',
-        element: <Navigate to="/products" replace />,
-      },
-      {
-        element: <AppLayout centered />,
+    {
+        element: <AuthLayout/>,
         children: [
-          {
-            path: '/login',
-            element: <LoginPage />,
-          },
+            {
+                path: '/',
+                element: <Navigate to="/products" replace/>,
+            },
+            {
+                element: <AppLayout centered/>,
+                children: [
+                    {
+                        path: '/login',
+                        element: <LoginPage/>,
+                    },
+                ],
+            },
+            {
+                element: <ProtectedRoute/>,
+                children: [
+                    {
+                        element: <AppLayout/>,
+                        children: [
+                            {
+                                path: '/products',
+                                element: <ProductsPage/>,
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                path: '*',
+                element: <Navigate to="/products" replace/>,
+            },
         ],
-      },
-      {
-        element: <ProtectedRoute />,
-        children: [
-          {
-            element: <AppLayout />,
-            children: [
-              {
-                path: '/products',
-                element: <ProductsPage />,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        path: '*',
-        element: <Navigate to="/products" replace />,
-      },
-    ],
-  },
+    },
 ])
 
 export function AppRouter() {
-  return <RouterProvider router={router} />
+    return <RouterProvider router={router}/>
 }
 
