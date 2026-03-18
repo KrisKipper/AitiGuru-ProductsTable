@@ -3,15 +3,15 @@ import {Outlet} from 'react-router-dom'
 import {cn} from '../../shared/lib/cn'
 
 type AppLayoutProps = PropsWithChildren<{
-    centered?: boolean
+    variant?: "default" | "ghost"
 }>
 
-export const AppLayout = ({centered}: AppLayoutProps) => {
+export const AppLayout = ({variant = "default"}: AppLayoutProps) => {
     return (
         <div
             className={cn(
-                'min-h-screen w-screen bg-white',
-                centered ? 'flex items-center justify-center' : 'px-8 py-8',
+                'min-h-screen w-screen',
+                variant === "default" ? 'flex items-center justify-center bg-white' : 'px-0 pt-[20px] pb-[37px] bg-[#F3F3F3]',
             )}
         >
             <Outlet/>
