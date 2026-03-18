@@ -1,5 +1,5 @@
-import {Button, Input, message, Modal, Progress, Space, Table, Typography} from 'antd'
-import type {ColumnsType, TablePaginationConfig, TableProps} from 'antd/es/table'
+import {Button, Input, message, Modal, Pagination, Progress, Space, Table, Typography} from 'antd'
+import type {ColumnsType, TableProps} from 'antd/es/table'
 import {EllipsisOutlined, PlusOutlined} from '@ant-design/icons'
 import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
@@ -21,6 +21,10 @@ type AddProductForm = {
     sku: string
 }
 
+interface SearchProps {
+    allowClear?: boolean
+}
+
 const {Search} = Input
 
 const ProductsPage = () => {
@@ -30,6 +34,7 @@ const ProductsPage = () => {
     )
 
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const [selectedRowKeys, setSelectedRowKeys] = useState<Array<number>>([])
     const [newProducts, setNewProducts] = useState<Product[]>([])
     const [formState, setFormState] = useState<AddProductForm>({
         title: '',
@@ -54,15 +59,10 @@ const ProductsPage = () => {
     }, [data?.products, newProducts])
 
     const handleTableChange: TableProps<Product>['onChange'] = (
-        pagination: TablePaginationConfig,
+        _pagination,
         _filters,
         sorter,
     ) => {
-        if (pagination.current && pagination.pageSize) {
-            dispatch(setPage(pagination.current))
-            dispatch(setPageSize(pagination.pageSize))
-        }
-
         if (!Array.isArray(sorter) && sorter.field && sorter.order) {
             const field = sorter.field as 'price' | 'rating' | 'title'
             const newOrder: SortOrder = sorter.order === 'ascend' ? 'asc' : 'desc'
@@ -163,12 +163,27 @@ const ProductsPage = () => {
         dispatch(logout())
     }
 
+    const total = data?.total ?? combinedProducts.length
+    const from = total === 0 ? 0 : (page - 1) * pageSize + 1
+    const to = Math.min(page * pageSize, total)
+
     return (
-        <div className="max-w-[1200px] mx-auto bg-white rounded-2xl p-6 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
-            <div className="flex justify-between mb-4">
-                <Typography.Title level={3} className="!m-0">
+        <div className="max-w-[1200px] mx-auto">
+            <div className="bg-[#F5F5F5] rounded-[16px] px-s3 py-s2 flex items-center gap-s3">
+                <Typography.Title level={3} className="!m-0 !text-[18px]">
                     Товары
                 </Typography.Title>
+
+                <div className="flex-1 flex justify-center">
+                    <Search
+                        placeholder="Найти"
+                        allowClear
+                        onSearch={handleSearch}
+                        defaultValue={search}
+                        className="max-w-[560px]"
+                    />
+                </div>
+
                 <Space>
                     <Button onClick={handleLogout}>Выйти</Button>
                     <Button type="primary" onClick={handleOpenModal}>
@@ -177,18 +192,13 @@ const ProductsPage = () => {
                 </Space>
             </div>
 
-            <div className="mb-4 flex justify-between">
-                <Search
-                    placeholder="Найти"
-                    allowClear
-                    onSearch={handleSearch}
-                    defaultValue={search}
-                    className="max-w-[360px]"
-                />
+            <div className="mt-s4 flex items-center justify-between">
+                <Typography.Text className="font-semibold">Все позиции</Typography.Text>
+                <div/>
             </div>
 
             {isFetching ? (
-                <div className="mb-2">
+                <div className="mt-s2">
                     <Progress percent={70} status="active" showInfo={false}/>
                 </div>
             ) : null}
@@ -198,15 +208,35 @@ const ProductsPage = () => {
                 columns={columns}
                 dataSource={combinedProducts}
                 loading={false}
-                pagination={{
-                    current: page,
-                    pageSize,
-                    total: data?.total ?? combinedProducts.length,
-                    showSizeChanger: true,
-                    position: ['bottomRight'],
-                }}
+                className="products-table mt-s2"
+                pagination={false}
                 onChange={handleTableChange}
+                rowSelection={{
+                    selectedRowKeys,
+                    onChange: (keys) => setSelectedRowKeys(keys as Array<number>),
+                    columnWidth: 44,
+                }}
+                rowClassName={(record) =>
+                    selectedRowKeys.includes(record.id) ? 'products-row-selected' : ''
+                }
             />
+
+            <div className="mt-s3 flex items-center justify-between">
+                <Typography.Text className="text-gray-400">
+                    Показано {from}-{to} из {total}
+                </Typography.Text>
+
+                <Pagination
+                    current={page}
+                    pageSize={pageSize}
+                    total={total}
+                    showSizeChanger
+                    onChange={(p, ps) => {
+                        dispatch(setPage(p))
+                        dispatch(setPageSize(ps))
+                    }}
+                />
+            </div>
             <Modal
                 title="Добавить товар"
                 open={isModalOpen}
