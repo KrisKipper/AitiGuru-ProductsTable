@@ -1,6 +1,6 @@
 import {Input} from 'antd'
 import {SearchOutlined} from '@ant-design/icons'
-import {useEffect, useRef, useState} from 'react'
+import {type ChangeEvent, useEffect, useRef, useState} from 'react'
 
 type SearchInputProps = {
     value: string
@@ -39,7 +39,7 @@ export const SearchInput = ({
         timeoutRef.current = window.setTimeout(() => onSearch(next), debounceMs)
     }
 
-    const changeSearch = (e) => {
+    const changeSearch = (e: ChangeEvent<HTMLInputElement>) => {
         const next = e.target.value
         setLocalValue(next)
         onValueChange(next)

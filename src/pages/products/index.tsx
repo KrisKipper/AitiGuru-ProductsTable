@@ -1,4 +1,5 @@
-import {Button, Flex, Input, message, Modal, Space, Typography} from 'antd'
+import {Button, Flex, Input, message, Modal, Space, Tooltip, Typography} from 'antd'
+import {PlusOutlined, ReloadOutlined} from '@ant-design/icons'
 import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
 import {type Product, useGetProductsQuery} from '../../shared/api/productsApi'
@@ -95,8 +96,21 @@ const ProductsPage = () => {
                             Все позиции
                         </Typography.Text>
                         <Space>
-                            <Button onClick={handleLogout}>Выйти</Button>
-                            <Button type="primary" onClick={handleOpenModal}>
+                            {/*В макете здесь иконка refresh. В тестовом задании использую её как кнопку выхода;*/}
+                            {/*в реальном проекте поведение нужно будет согласовать с заказчиком.*/}
+                            <Tooltip title="Выйти из аккаунта" placement="bottom">
+                                <Button
+                                    onClick={handleLogout}
+                                    icon={<ReloadOutlined className="text-[#4B4B4B]"/>}
+                                    className="!h-[42px] !w-[42px] !rounded-[8px] !border !border-[#ECECEB] !bg-white !flex !items-center !justify-center !shadow-none"
+                                />
+                            </Tooltip>
+                            <Button
+                                type="primary"
+                                onClick={handleOpenModal}
+                                icon={<PlusOutlined className="text-white"/>}
+                                className="!h-[42px] !rounded-[6px] !bg-[#242EDB] !px-[20px] !font-bold !text-[14px] !shadow-none"
+                            >
                                 Добавить
                             </Button>
                         </Space>
