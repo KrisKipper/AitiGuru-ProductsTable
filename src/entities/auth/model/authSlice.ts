@@ -18,13 +18,6 @@ export const authSlice = createSlice({
             clearAllStorages()
             persistCredentials(action.payload)
         },
-        restoreFromStorage(state) {
-            const storedState = getStoredState()
-            state.accessToken = storedState.accessToken
-            state.refreshToken = storedState.refreshToken
-            state.username = storedState.username
-            state.rememberMe = storedState.rememberMe
-        },
         logout(state) {
             state.accessToken = emptyAuthState.accessToken
             state.refreshToken = emptyAuthState.refreshToken
@@ -35,6 +28,6 @@ export const authSlice = createSlice({
     },
 })
 
-export const {setCredentials, restoreFromStorage, logout} = authSlice.actions
+export const {setCredentials, logout} = authSlice.actions
 export const authReducer = authSlice.reducer
 

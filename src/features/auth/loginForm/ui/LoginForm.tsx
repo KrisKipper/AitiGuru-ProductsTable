@@ -25,7 +25,6 @@ export const LoginForm = ({apiError, isLoading, onSubmit}: LoginFormProps) => {
             form={form}
             layout="vertical"
             onFinish={onSubmit}
-            onFinishFailed={(info) => console.log('[login] onFinishFailed', info)}
             requiredMark={false}
             initialValues={{remember: true}}
         >

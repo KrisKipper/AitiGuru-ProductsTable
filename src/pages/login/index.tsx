@@ -16,8 +16,6 @@ const LoginPage = () => {
     const [apiError, setApiError] = useState<string | null>(null)
 
     const handleFinish = async (values: LoginFormValues) => {
-        // Debug: если в Network пусто, сначала проверяем что submit вообще срабатывает
-        console.log('[login] onFinish', values)
         setApiError(null)
         try {
             const response = await login({
@@ -38,8 +36,6 @@ const LoginPage = () => {
             message.success('Вы успешно вошли')
             navigate('/products')
         } catch (error) {
-            console.log('[login] login error', error)
-            // DummyJSON возвращает текст ошибки в поле message
             const err = error as { data?: { message?: string }; status?: number }
             const msg =
                 err.data?.message ??
