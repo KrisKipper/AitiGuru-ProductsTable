@@ -44,10 +44,21 @@ const ProductsPage = () => {
 
     const combinedProducts = useMemo(() => {
         const base = data?.products ?? []
-        return [...newProducts, ...base]
-    }, [data?.products, newProducts])
+        const normalizedSearch = search.trim().toLowerCase()
+        const filteredNewProducts = normalizedSearch
+            ? newProducts.filter((product) => {
+                const title = product.title.toLowerCase()
+                const brand = product.brand.toLowerCase()
+                const sku = product.sku.toLowerCase()
+                return title.includes(normalizedSearch) || brand.includes(normalizedSearch) || sku.includes(normalizedSearch)
+            })
+            : newProducts
+
+        return [...filteredNewProducts, ...base]
+    }, [data?.products, newProducts, search])
 
     const handleSearch = (value: string) => {
+        dispatch(setPage(1))
         dispatch(setSearch(value.trim()))
     }
 
@@ -78,7 +89,7 @@ const ProductsPage = () => {
         message.success('Товар добавлен (локально)')
     }
 
-    const total = data?.total ?? combinedProducts.length
+    const total = (data?.total ?? 0) + (combinedProducts.length - (data?.products?.length ?? 0))
 
     const closeModal = () => setIsModalOpen(false);
 

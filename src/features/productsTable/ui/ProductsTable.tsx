@@ -59,6 +59,7 @@ export const ProductsTable = ({
                         rowKey="id"
                         columns={columns}
                         dataSource={products}
+                        locale={{emptyText: 'Ничего не найдено'}}
                         loading={false}
                         className="products-table mt-s2"
                         pagination={false}
