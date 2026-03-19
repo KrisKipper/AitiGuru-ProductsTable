@@ -37,12 +37,30 @@ export const ProductsTable = ({
 
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
+  const sortableKeys: Array<NonNullable<ProductsTableState['sortBy']>> = [
+    'title',
+    'price',
+    'rating',
+  ];
 
   const handleTableChange: TableProps<Product>['onChange'] = (_pagination, _filters, sorter) => {
-    if (!Array.isArray(sorter) && sorter.field && sorter.order) {
-      const field = sorter.field as ProductsTableState['sortBy'];
+    if (!Array.isArray(sorter)) {
+      const rawKey = (sorter.field ?? sorter.columnKey) as string | undefined;
+      const normalizedKey = rawKey as NonNullable<ProductsTableState['sortBy']> | undefined;
+      const resolvedField: ProductsTableState['sortBy'] =
+        normalizedKey && sortableKeys.includes(normalizedKey) ? normalizedKey : sortBy;
+
+      if (!resolvedField) {
+        return;
+      }
+
+      if (!sorter.order) {
+        onSortChange(null, 'asc');
+        return;
+      }
+
       const newOrder: SortOrder = sorter.order === 'ascend' ? 'asc' : 'desc';
-      onSortChange(field, newOrder);
+      onSortChange(resolvedField, newOrder);
     }
   };
 
