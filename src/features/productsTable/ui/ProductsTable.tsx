@@ -79,6 +79,7 @@ export const ProductsTable = ({
                         </Typography.Text>
 
                         <Pagination
+                            className="products-pagination"
                             current={page}
                             pageSize={pageSize}
                             total={total}
