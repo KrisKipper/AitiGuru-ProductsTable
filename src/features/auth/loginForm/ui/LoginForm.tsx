@@ -58,7 +58,9 @@ export const LoginForm = ({ apiError, isLoading, onSubmit }: LoginFormProps) => 
 
       <div className='flex justify-between items-center mb-4'>
         <Form.Item name='remember' valuePropName='checked' noStyle>
-          <Checkbox className='!text-gray-400'>Запомнить данные</Checkbox>
+          <Checkbox className='!text-[#9C9C9C] !text-[16px] !font-medium leading-[24px]'>
+            Запомнить данные
+          </Checkbox>
         </Form.Item>
       </div>
 

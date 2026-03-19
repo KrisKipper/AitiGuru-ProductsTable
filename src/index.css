@@ -91,11 +91,11 @@
     transform: scale(0) !important;
   }
 
-  .products-table .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+  .ant-checkbox-indeterminate .ant-checkbox-inner::after {
     background: #3c538e !important;
   }
 
-  .products-table .ant-checkbox-indeterminate::after {
+  .ant-checkbox-indeterminate::after {
     background-color: #3c538e !important;
   }
 
