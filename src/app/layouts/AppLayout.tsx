@@ -11,7 +11,7 @@ export const AppLayout = ({variant = "default"}: AppLayoutProps) => {
         <div
             className={cn(
                 'min-h-screen w-screen',
-                variant === "default" ? 'flex items-center justify-center bg-white' : 'px-0 pt-[20px] pb-[37px] bg-[#F3F3F3]',
+                variant === "default" ? 'flex items-center justify-center bg-white' : 'px-0 pt-[20px] bg-[#F3F3F3]',
             )}
         >
             <Outlet/>
