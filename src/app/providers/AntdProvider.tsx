@@ -7,7 +7,7 @@ export const AntdProvider = ({ children }: PropsWithChildren) => {
       theme={{
         algorithm: theme.defaultAlgorithm,
         token: {
-          colorPrimary: '#2357FF',
+          colorPrimary: '#242EDB',
           borderRadius: 8,
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         },
