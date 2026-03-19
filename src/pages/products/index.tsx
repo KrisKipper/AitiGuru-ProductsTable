@@ -27,12 +27,13 @@ const ProductsPage = () => {
         handleModalOk,
         closeModal,
         refetchProducts,
+        handleLogout,
     } = useProductsPage()
 
     return (
         <div className="max-w-full w-full mx-auto">
             <Flex vertical gap={30}>
-                <Header search={search} onSearch={handleSearch}/>
+                <Header search={search} onSearch={handleSearch} onLogout={handleLogout}/>
 
                 <div className={"bg-white p-[30px] flex flex-col gap-[40px]"}>
                     <Flex justify="space-between" align={"center"}>

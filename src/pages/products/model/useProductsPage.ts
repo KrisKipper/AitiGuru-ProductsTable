@@ -3,6 +3,7 @@ import {useMemo, useState} from 'react'
 import {useDispatch, useSelector} from 'react-redux'
 import type {RootState} from '../../../app/store/store'
 import {type Product, useGetProductsQuery} from '../../../shared/api/productsApi'
+import {logout} from '../../../entities/auth/model/authSlice'
 import {
     type ProductsTableState,
     setPage,
@@ -104,6 +105,10 @@ export const useProductsPage = () => {
         void refetch()
     }
 
+    const handleLogout = () => {
+        dispatch(logout())
+    }
+
     return {
         page,
         pageSize,
@@ -125,6 +130,7 @@ export const useProductsPage = () => {
         handleModalOk,
         closeModal,
         refetchProducts,
+        handleLogout,
     }
 }
 

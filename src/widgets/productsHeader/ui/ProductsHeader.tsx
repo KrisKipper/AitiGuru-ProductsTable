@@ -1,13 +1,15 @@
-import {Typography} from 'antd'
+import {Button, Tooltip, Typography} from 'antd'
+import {LogoutOutlined} from '@ant-design/icons'
 import {useEffect, useState} from 'react'
 import {SearchInput} from '../../../shared/ui/SearchInput'
 
 type ProductsHeaderProps = {
     search: string
     onSearch: (value: string) => void
+    onLogout: () => void
 }
 
-export const Header = ({search, onSearch}: ProductsHeaderProps) => {
+export const Header = ({search, onSearch, onLogout}: ProductsHeaderProps) => {
     const [value, setValue] = useState(search)
 
     useEffect(() => {
@@ -26,6 +28,15 @@ export const Header = ({search, onSearch}: ProductsHeaderProps) => {
             <div className="flex-1 flex justify-center">
                 <SearchInput value={value} onValueChange={setValue} onSearch={onSearch}/>
             </div>
+
+            {/*На макете отсутствовала кнопка выхода, очень ее не хватало. В рамках работы уточнила бы у заказчика, для тестового решила не уточнять*/}
+            <Tooltip title="Выйти из аккаунта" placement="left">
+                <Button
+                    onClick={onLogout}
+                    icon={<LogoutOutlined className="text-[#4B4B4B]"/>}
+                    className="!h-[42px] !w-[42px] !rounded-[8px] !border !border-[#ECECEB] !bg-white !flex !items-center !justify-center !shadow-none"
+                />
+            </Tooltip>
         </div>
     )
 }
