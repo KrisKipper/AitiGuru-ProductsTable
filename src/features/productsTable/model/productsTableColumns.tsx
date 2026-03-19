@@ -82,7 +82,7 @@ export const getProductsColumns = ({
                     <Button
                         type="primary"
                         icon={<PlusOutlined/>}
-                        className="!rounded-[23px] !h-[26px] !w-[52px] !flex !items-center !justify-center !bg-[#242EDB]"
+                        className="!rounded-[23px] !h-[26px] !w-[52px] !bg-[#242EDB]"
                     />
                     <Button
                         icon={<EllipsisOutlined/>}
