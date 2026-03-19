@@ -1,73 +1,105 @@
-# React + TypeScript + Vite
+# AitiGuru Test Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend-приложение для тестового задания: авторизация + каталог товаров с поиском, сортировкой, пагинацией и локальным добавлением позиций.
 
-Currently, two official plugins are available:
+Проект реализован с фокусом на:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- строгую типизацию и предсказуемое состояние
+- чистую архитектуру по FSD
+- аккуратную декомпозицию UI и логики
+- визуальное соответствие макету
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Демонстрируемые сценарии
 
-## Expanding the ESLint configuration
+- Авторизация через DummyJSON Auth API
+- Логика `remember me`:
+  - включено: токен хранится в `localStorage`
+  - выключено: токен хранится в `sessionStorage`
+- Загрузка и отображение таблицы товаров из DummyJSON Products API
+- Серверный поиск (`/products/search`), сортировка и пагинация
+- Подсветка рейтинга `< 3` красным
+- Добавление товара через модальное окно (локально, с toast-уведомлением)
+- Пустое состояние таблицы: `Ничего не найдено`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Технологический стек
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `React 18`
+- `TypeScript (strict)`
+- `Vite`
+- `Redux Toolkit + RTK Query`
+- `Feature-Sliced Design (FSD)`
+- `Ant Design`
+- `Tailwind CSS`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Подробное обоснование выбора стека и описание использования ИИ: `TECH_STACK_AND_AI.md`.
+
+---
+
+## Архитектура (FSD)
+
+Структура проекта построена по слоям:
+
+- `app` — инициализация приложения, роутинг, провайдеры
+- `pages` — экранные композиции (Login, Products)
+- `widgets` — крупные UI-блоки экрана (например, header страницы товаров)
+- `features` — пользовательские сценарии (таблица, формы)
+- `entities` — предметные сущности и их состояние (auth, product)
+- `shared` — переиспользуемая инфраструктура (api, ui, lib, utils)
+
+Такое разделение позволяет изолировать ответственность и упрощает масштабирование.
+
+---
+
+## Быстрый старт
+
+### 1) Установка зависимостей
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2) Запуск в development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### 3) Проверка качества кода
+
+```bash
+npm run lint
+```
+
+### 4) Production build
+
+```bash
+npm run build
+```
+
+---
+
+## Технические решения
+
+- Запросы и кэширование данных реализованы через RTK Query.
+- Логика страницы товаров вынесена в `useProductsPage` для сохранения декларативного UI.
+- Таблица декомпозирована: колонки и повторяющиеся ячейки вынесены в отдельные модули.
+- Стилизация antd-компонентов выполнена через комбинацию utility-классов и точечных CSS-override.
+
+---
+
+## API и дизайн-референсы
+
+- Products API: [DummyJSON Products](https://dummyjson.com/docs/products)
+- Auth API: [DummyJSON Auth](https://dummyjson.com/docs/auth)
+- Макет: [Figma](https://www.figma.com/design/uHmh2maNXz53c11Sh0CiCJ/Aiti-Guru-%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5?node-id=1-299&t=tcs7PDWuVj9m5amJ-0)
+
+---
+
+## Примечания
+
+- Добавление нового товара в текущей реализации выполняется локально (без отправки на API) — это соответствует условиям тестового задания.
+- При недоступности `dummyjson.com` (например, сетевые ограничения/браузерные блокировки) API-функционал может быть ограничен.
