@@ -4,8 +4,14 @@ import {useDispatch, useSelector} from 'react-redux'
 import {useMemo, useState} from 'react'
 import {type Product, useGetProductsQuery} from '../../shared/api/productsApi'
 import type {RootState} from '../../app/store/store'
-import {setPage, setPageSize, setSearch, setSort, type ProductsTableState, type SortOrder,} from '../../features/productsTable/model/productsTableSlice'
-import {logout} from '../../entities/auth/model/authSlice'
+import {
+    type ProductsTableState,
+    setPage,
+    setPageSize,
+    setSearch,
+    setSort,
+    type SortOrder,
+} from '../../features/productsTable/model/productsTableSlice'
 import {ProductsTable} from '../../features/productsTable/ui/ProductsTable'
 import {Header} from '../../widgets/productsHeader/ui/ProductsHeader'
 import {type AddProductForm, AddProductModal} from '../../features/productsTable/ui/AddProductModal'
@@ -28,7 +34,7 @@ const ProductsPage = () => {
 
     const skip = (page - 1) * pageSize
 
-    const {data, isFetching} = useGetProductsQuery({
+    const {data, isFetching, refetch} = useGetProductsQuery({
         search,
         limit: pageSize,
         skip,
@@ -72,10 +78,6 @@ const ProductsPage = () => {
         message.success('Товар добавлен (локально)')
     }
 
-    const handleLogout = () => {
-        dispatch(logout())
-    }
-
     const total = data?.total ?? combinedProducts.length
 
     const closeModal = () => setIsModalOpen(false);
@@ -87,6 +89,8 @@ const ProductsPage = () => {
         dispatch(setPage(p))
         dispatch(setPageSize(ps))
     }
+
+    const refetchProducs = () => void refetch();
 
     return (
         <div className="max-w-full w-full mx-auto">
@@ -100,11 +104,9 @@ const ProductsPage = () => {
                             Все позиции
                         </Typography.Text>
                         <Space>
-                            {/*В макете здесь иконка refresh. В тестовом задании использую её как кнопку выхода;*/}
-                            {/*в реальном проекте поведение нужно будет согласовать с заказчиком.*/}
-                            <Tooltip title="Выйти из аккаунта" placement="bottom">
+                            <Tooltip title="Обновить список" placement="topLeft">
                                 <Button
-                                    onClick={handleLogout}
+                                    onClick={refetchProducs}
                                     icon={<ReloadOutlined className="text-[#4B4B4B]"/>}
                                     className="!h-[42px] !w-[42px] !rounded-[8px] !border !border-[#ECECEB] !bg-white !flex !items-center !justify-center !shadow-none"
                                 />
