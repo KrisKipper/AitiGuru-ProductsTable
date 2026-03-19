@@ -19,11 +19,11 @@ export const ProductTitleCell = ({record}: ProductTitleCellProps) => {
 
             <div className="min-w-0">
                 <Typography.Text
-                    className="block font-cairo font-bold text-[#202020] text-[14px] leading-[16px] truncate">
+                    className="block font-cairo font-bold !text-[#222222] text-[16px] leading-[16px] tracking-[0] truncate">
                     {record.title}
                 </Typography.Text>
                 <Typography.Text
-                    className="block font-cairo text-[#B5B5B5] text-[12px] leading-[14px] truncate">
+                    className="block font-cairo font-normal !text-[#B2B3B9] text-[14px] leading-[14px] tracking-[0] truncate">
                     {ruCategory}
                 </Typography.Text>
             </div>
