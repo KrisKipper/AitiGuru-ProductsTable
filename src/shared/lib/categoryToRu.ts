@@ -23,9 +23,8 @@ export const CATEGORY_TO_RU: Record<string, string> = {
   'womens-jewellery': 'Женские украшения',
   'womens-shoes': 'Женская обувь',
   'womens-watches': 'Женские часы',
-}
+};
 
 export function translateCategory(category: string) {
-  return CATEGORY_TO_RU[category] ?? category
+  return CATEGORY_TO_RU[category] ?? category;
 }
-

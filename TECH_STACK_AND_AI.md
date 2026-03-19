@@ -80,22 +80,21 @@
 ### Сильные инженерные промпты
 
 1. **Архитектура и выбор стека**
-    - "Create the project in FSD architecture with strict TypeScript. Evaluate Redux vs alternatives and justify the
-      best option for this assignment."
+   - "Create the project in FSD architecture with strict TypeScript. Evaluate Redux vs alternatives and justify the
+     best option for this assignment."
 
 2. **Персист авторизации**
-    - "Implement remember-me logic: if checkbox is enabled store token in localStorage, otherwise in sessionStorage;
-      preserve session behavior after refresh."
+   - "Implement remember-me logic: if checkbox is enabled store token in localStorage, otherwise in sessionStorage;
+     preserve session behavior after refresh."
 
 3. **Декомпозиция таблицы и переиспользование**
-    - "Extract table columns and repeated table cell rendering into reusable components while keeping sorting and typing
-      strict."
+   - "Extract table columns and repeated table cell rendering into reusable components while keeping sorting and typing
+     strict."
 
 4. **Локализация категорий товаров**
-    - "Write a constant object whose keys are product categories and their values are translated into Russian."
+   - "Write a constant object whose keys are product categories and their values are translated into Russian."
 
-5.
-    - "Move it to a separate component...."
+5. - "Move it to a separate component...."
 
 ---
 
@@ -103,4 +102,3 @@
 
 ИИ применялся для сокращения рутинной работы
 Финальные решения по архитектуре, консистентности кода и соответствию ТЗ принимались после ручной проверки.
-

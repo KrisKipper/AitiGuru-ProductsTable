@@ -1,20 +1,20 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 type LoginRequest = {
-  username: string
-  password: string
-  expiresInMins?: number
-}
+  username: string;
+  password: string;
+  expiresInMins?: number;
+};
 
 export type LoginResponse = {
-  id: number
-  username: string
-  email: string
-  firstName: string
-  lastName: string
-  accessToken: string
-  refreshToken: string
-}
+  id: number;
+  username: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  accessToken: string;
+  refreshToken: string;
+};
 
 export const authApi = createApi({
   reducerPath: 'authApi',
@@ -30,7 +30,6 @@ export const authApi = createApi({
       }),
     }),
   }),
-})
+});
 
-export const { useLoginMutation } = authApi
-
+export const { useLoginMutation } = authApi;

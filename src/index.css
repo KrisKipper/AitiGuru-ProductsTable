@@ -1,151 +1,157 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @layer base {
-    html,
-    body,
-    #root {
-        height: 100%;
-    }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
 
-    body {
-        margin: 0;
-        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #232323;
-        background: #ffffff;
-    }
+  body {
+    margin: 0;
+    font-family:
+      Inter,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    color: #232323;
+    background: #ffffff;
+  }
 }
 
 @layer utilities {
-    .products-table .ant-table {
-        border-radius: 16px;
-        overflow: hidden;
-    }
+  .products-table .ant-table {
+    border-radius: 16px;
+    overflow: hidden;
+  }
 
-    .products-table .ant-table-thead > tr > th {
-        background: #ffffff !important;
-        color: #B2B3B9 !important;
-        font-weight: 700;
-        border-bottom: 1px solid #E2E2E2;
-    }
+  .products-table .ant-table-thead > tr > th {
+    background: #ffffff !important;
+    color: #b2b3b9 !important;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e2e2;
+  }
 
-    .products-table .ant-table-tbody > tr > td {
-        border-bottom: 1px solid #E2E2E2;
-    }
+  .products-table .ant-table-tbody > tr > td {
+    border-bottom: 1px solid #e2e2e2;
+  }
 
-    .products-table .ant-table-tbody > tr.ant-table-row-selected > td {
-        background: #ffffff !important;
-    }
+  .products-table .ant-table-tbody > tr.ant-table-row-selected > td {
+    background: #ffffff !important;
+  }
 
-    .products-row-selected > td:first-child {
-        box-shadow: inset 4px 0 0 #3C538E;
-    }
+  .products-row-selected > td:first-child {
+    box-shadow: inset 4px 0 0 #3c538e;
+  }
 
-    .products-table .ant-checkbox-inner {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px !important;
-        min-height: 22px !important;
-        border-radius: 4px;
-        border-color: #E2E2E2 !important;
-        background: #ffffff;
-    }
+  .products-table .ant-checkbox-inner {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    border-radius: 4px;
+    border-color: #e2e2e2 !important;
+    background: #ffffff;
+  }
 
-    .products-table .ant-checkbox {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px !important;
-        min-height: 22px !important;
-    }
+  .products-table .ant-checkbox {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+  }
 
-    .products-table .ant-checkbox-checked {
-        background-color: #3C538E !important;
-        border-color: #E2E2E2 !important;
-        border-radius: 4px !important;
-    }
+  .products-table .ant-checkbox-checked {
+    background-color: #3c538e !important;
+    border-color: #e2e2e2 !important;
+    border-radius: 4px !important;
+  }
 
-    .products-table .ant-checkbox {
-        border-color: #E2E2E2 !important;
-        border-radius: 4px !important;
-    }
+  .products-table .ant-checkbox {
+    border-color: #e2e2e2 !important;
+    border-radius: 4px !important;
+  }
 
-    .products-table .ant-checkbox:hover .ant-checkbox-inner,
-    .products-table .ant-checkbox-input:focus-visible + .ant-checkbox-inner {
-        border-color: #3C538E !important;
-    }
+  .products-table .ant-checkbox:hover .ant-checkbox-inner,
+  .products-table .ant-checkbox-input:focus-visible + .ant-checkbox-inner {
+    border-color: #3c538e !important;
+  }
 
-    .products-table .ant-checkbox-checked .ant-checkbox-inner {
-        background: #3C538E !important;
-        border-color: #E2E2E2 !important;
-        border-radius: 4px !important;
-    }
+  .products-table .ant-checkbox-checked .ant-checkbox-inner {
+    background: #3c538e !important;
+    border-color: #e2e2e2 !important;
+    border-radius: 4px !important;
+  }
 
-    .products-table .ant-checkbox-checked .ant-checkbox-inner::after {
-        border-color: transparent !important;
-        opacity: 0 !important;
-        transform: scale(0) !important;
-    }
+  .products-table .ant-checkbox-checked .ant-checkbox-inner::after {
+    border-color: transparent !important;
+    opacity: 0 !important;
+    transform: scale(0) !important;
+  }
 
-    .products-table .ant-checkbox-indeterminate .ant-checkbox-inner::after {
-        background: #3C538E !important;
-    }
+  .products-table .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+    background: #3c538e !important;
+  }
 
-    .products-table .ant-checkbox-indeterminate::after {
-        background-color: #3C538E !important;
-    }
+  .products-table .ant-checkbox-indeterminate::after {
+    background-color: #3c538e !important;
+  }
 
-    .products-table .ant-checkbox-checked::after {
-        border-color: transparent !important;
-        opacity: 0 !important;
-    }
+  .products-table .ant-checkbox-checked::after {
+    border-color: transparent !important;
+    opacity: 0 !important;
+  }
 
-    .products-table .ant-table-cell {
-        padding-top: 11px !important;
-        padding-bottom: 11px !important;
-    }
+  .products-table .ant-table-cell {
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
+  }
 
-    .products-pagination .ant-pagination-item {
-        min-width: 30px !important;
-        height: 30px !important;
-        border-radius: 4px !important;
-        border: 1px solid #B2B3B9 !important;
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-    }
+  .products-pagination .ant-pagination-item {
+    min-width: 30px !important;
+    height: 30px !important;
+    border-radius: 4px !important;
+    border: 1px solid #b2b3b9 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
 
-    .products-pagination .ant-pagination-item:hover {
-        border: 1px solid #3C538E !important;
-    }
+  .products-pagination .ant-pagination-item:hover {
+    border: 1px solid #3c538e !important;
+  }
 
-    .products-pagination .ant-pagination-item a {
-        font-size: 14px !important;
-        line-height: 14px !important;
-        color: #B2B3B9 !important;
-    }
+  .products-pagination .ant-pagination-item a {
+    font-size: 14px !important;
+    line-height: 14px !important;
+    color: #b2b3b9 !important;
+  }
 
-    .products-pagination .ant-pagination-item-active {
-        background: #797FEA !important;
-        border-color: #797FEA !important;
-    }
+  .products-pagination .ant-pagination-item-active {
+    background: #797fea !important;
+    border-color: #797fea !important;
+  }
 
-    .products-pagination .ant-pagination-item-active a {
-        color: #ffffff !important;
-    }
+  .products-pagination .ant-pagination-item-active a {
+    color: #ffffff !important;
+  }
 
-    .products-pagination .ant-pagination-prev .ant-pagination-item-link,
-    .products-pagination .ant-pagination-next .ant-pagination-item-link {
-        border: none !important;
-        background: transparent !important;
-        color: #B2B3B9 !important;
-        font-size: 20px !important;
-    }
+  .products-pagination .ant-pagination-prev .ant-pagination-item-link,
+  .products-pagination .ant-pagination-next .ant-pagination-item-link {
+    border: none !important;
+    background: transparent !important;
+    color: #b2b3b9 !important;
+    font-size: 20px !important;
+  }
 
-    .products-pagination .ant-pagination-prev .ant-pagination-item-link:hover,
-    .products-pagination .ant-pagination-next .ant-pagination-item-link:hover {
-        color: #3C538E !important;
-    }
+  .products-pagination .ant-pagination-prev .ant-pagination-item-link:hover,
+  .products-pagination .ant-pagination-next .ant-pagination-item-link:hover {
+    color: #3c538e !important;
+  }
 
-    .products-pagination .ant-pagination-disabled .ant-pagination-item-link {
-        color: #D0D3DB !important;
-    }
+  .products-pagination .ant-pagination-disabled .ant-pagination-item-link {
+    color: #d0d3db !important;
+  }
 }

@@ -1,8 +1,8 @@
-import { configureStore } from '@reduxjs/toolkit'
-import { authReducer } from '../../entities/auth/model/authSlice'
-import { productsTableReducer } from '../../features/productsTable/model/productsTableSlice'
-import { authApi } from '../../shared/api/authApi'
-import { productsApi } from '../../shared/api/productsApi'
+import { configureStore } from '@reduxjs/toolkit';
+import { authReducer } from '../../entities/auth/model/authSlice';
+import { productsTableReducer } from '../../features/productsTable/model/productsTableSlice';
+import { authApi } from '../../shared/api/authApi';
+import { productsApi } from '../../shared/api/productsApi';
 
 export const store = configureStore({
   reducer: {
@@ -13,8 +13,7 @@ export const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(authApi.middleware, productsApi.middleware),
-})
+});
 
-export type RootState = ReturnType<typeof store.getState>
-export type AppDispatch = typeof store.dispatch
-
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

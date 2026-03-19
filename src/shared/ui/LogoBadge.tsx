@@ -1,10 +1,10 @@
-import { cn } from '../lib/cn'
+import { cn } from '../lib/cn';
 
 type LogoBadgeProps = {
-  src: string
-  alt: string
-  className?: string
-}
+  src: string;
+  alt: string;
+  className?: string;
+};
 
 export const LogoBadge = ({ src, alt, className }: LogoBadgeProps) => {
   return (
@@ -14,8 +14,7 @@ export const LogoBadge = ({ src, alt, className }: LogoBadgeProps) => {
         className,
       )}
     >
-      <img src={src} alt={alt} className="w-[35px] h-[34px] object-contain" />
+      <img src={src} alt={alt} className='w-[35px] h-[34px] object-contain' />
     </div>
-  )
-}
-
+  );
+};
