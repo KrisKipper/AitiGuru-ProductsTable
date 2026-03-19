@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import type { Product } from '../../../shared/api/productsApi';
 import type { ProductsTableState, SortOrder } from '../model/productsTableSlice';
 import { getProductsColumns } from '../model/productsTableColumns';
+import { resolveTableSortChange } from '../model/resolveTableSortChange';
 
 type ProductsTableProps = {
   products: Product[];
@@ -37,31 +38,14 @@ export const ProductsTable = ({
 
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
-  const sortableKeys: Array<NonNullable<ProductsTableState['sortBy']>> = [
-    'title',
-    'price',
-    'rating',
-  ];
 
   const handleTableChange: TableProps<Product>['onChange'] = (_pagination, _filters, sorter) => {
-    if (!Array.isArray(sorter)) {
-      const rawKey = (sorter.field ?? sorter.columnKey) as string | undefined;
-      const normalizedKey = rawKey as NonNullable<ProductsTableState['sortBy']> | undefined;
-      const resolvedField: ProductsTableState['sortBy'] =
-        normalizedKey && sortableKeys.includes(normalizedKey) ? normalizedKey : sortBy;
+    if (Array.isArray(sorter)) return;
 
-      if (!resolvedField) {
-        return;
-      }
+    const nextSort = resolveTableSortChange(sorter, sortBy);
+    if (!nextSort) return;
 
-      if (!sorter.order) {
-        onSortChange(null, 'asc');
-        return;
-      }
-
-      const newOrder: SortOrder = sorter.order === 'ascend' ? 'asc' : 'desc';
-      onSortChange(resolvedField, newOrder);
-    }
+    onSortChange(nextSort.sortBy, nextSort.order);
   };
 
   return (
