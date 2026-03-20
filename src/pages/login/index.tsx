@@ -1,51 +1,11 @@
-import { Divider, Flex, message, Typography } from 'antd';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useLoginMutation } from '../../shared/api/authApi';
-import { useDispatch } from 'react-redux';
-import { setCredentials } from '../../entities/auth/model/authSlice';
-import type { AppDispatch } from '../../app/store/store';
+import { Divider, Flex, Typography } from 'antd';
 import logo from '../../assets/logo.svg';
-import { LoginForm, type LoginFormValues } from '../../features/auth/loginForm/ui/LoginForm';
+import { LoginForm } from '../../features/auth/loginForm/ui/LoginForm';
 import { LogoBadge } from '../../shared/ui/LogoBadge';
+import { useLoginPage } from './model/useLoginPage';
 
 const LoginPage = () => {
-  const [login, { isLoading }] = useLoginMutation();
-  const dispatch = useDispatch<AppDispatch>();
-  const navigate = useNavigate();
-  const [apiError, setApiError] = useState<string | null>(null);
-
-  const handleFinish = async (values: LoginFormValues) => {
-    setApiError(null);
-    try {
-      const response = await login({
-        username: values.username,
-        password: values.password,
-        expiresInMins: 60,
-      }).unwrap();
-
-      dispatch(
-        setCredentials({
-          accessToken: response.accessToken,
-          refreshToken: response.refreshToken,
-          username: response.username,
-          rememberMe: values.remember,
-        }),
-      );
-
-      message.success('Вы успешно вошли');
-      navigate('/products');
-    } catch (error) {
-      const err = error as { data?: { message?: string }; status?: number };
-      const msg =
-        err.data?.message ??
-        (err.status === 400 ? 'Неверный логин или пароль' : 'Не удалось выполнить вход');
-      setApiError(msg);
-      message.error(msg);
-    }
-  };
-
-  const handleRegister = () => message.info('Регистрация не требуется для тестового');
+  const { isLoading, apiError, handleFinish, handleRegister } = useLoginPage();
 
   return (
     <div className="relative w-[527px] rounded-[40px] border-[6px] border-white bg-white px-[58px] py-[48px] shadow-[0px_24px_32px_0px_rgba(0,0,0,0.04)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[34px] before:bg-[linear-gradient(180deg,rgba(35,35,35,0.03)_0%,rgba(35,35,35,0)_50%)] before:content-['']">

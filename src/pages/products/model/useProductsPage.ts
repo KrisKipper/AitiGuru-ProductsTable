@@ -13,6 +13,7 @@ import {
   type SortOrder,
 } from '../../../features/productsTable/model/productsTableSlice';
 import { type AddProductForm } from '../../../features/productsTable/ui/AddProductModal';
+import { filterLocalProducts } from './filterLocalProducts';
 
 const initialFormState: AddProductForm = {
   title: '',
@@ -32,6 +33,7 @@ export const useProductsPage = () => {
   const [formState, setFormState] = useState<AddProductForm>(initialFormState);
 
   const skip = (page - 1) * pageSize;
+
   const { data, isFetching, refetch } = useGetProductsQuery({
     search,
     limit: pageSize,
@@ -42,19 +44,8 @@ export const useProductsPage = () => {
 
   const combinedProducts = useMemo(() => {
     const baseProducts = data?.products ?? [];
-    const normalizedSearch = search.trim().toLowerCase();
-    const filteredLocalProducts = normalizedSearch
-      ? newProducts.filter((product) => {
-          const title = product.title.toLowerCase();
-          const brand = product.brand.toLowerCase();
-          const sku = product.sku.toLowerCase();
-          return (
-            title.includes(normalizedSearch) ||
-            brand.includes(normalizedSearch) ||
-            sku.includes(normalizedSearch)
-          );
-        })
-      : newProducts;
+
+    const filteredLocalProducts = filterLocalProducts(newProducts, search);
 
     return [...filteredLocalProducts, ...baseProducts];
   }, [data?.products, newProducts, search]);
